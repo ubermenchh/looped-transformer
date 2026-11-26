@@ -8,19 +8,28 @@ Instead of N distinct layers, a few **shared** layers are applied L times. The n
 
 ```mermaid
 flowchart TD
-    A["token ids (B, T)"] --> B[Embedding]
-    B --> C["Prelude: 1 Block (unique)"]
-    C --> INP(["inp"])
-    H0(["h₀ ~ N(0, 0.02²)"]) --> AD
-    INP -- "re-injected every loop" --> AD
-    AD["Adapter: Linear(concat[h, inp]) → d_model"] --> CORE["Core: 2 Blocks (shared across loops)"]
-    CORE --> LN[RMSNorm: loop_norm]
-    LN -- "repeat L times (h)" --> AD
-    LN --> CODA["Coda: 1 Block (unique)"]
-    CODA --> FN[Final RMSNorm]
-    FN --> HEAD["LM head (tied to embedding)"]
-    HEAD --> OUT["logits (B, T, vocab)"]
+    A["Token ids (B, T)"] --> B[Token embedding]
+    B --> P["Prelude<br/>unique blocks, run once"]
+    P -- "input, re-injected every loop" --> AD
+    subgraph LOOP ["Repeat n_loops times"]
+        AD["Input adapter<br/>concat [h, input], project"] --> CORE["Core blocks<br/>shared across all loops"]
+        CORE --> N[Loop RMSNorm]
+        N -- "h" --> AD
+    end
+    N --> C["Coda<br/>unique blocks, run once"]
+    C --> H[Final norm + LM head]
+    H --> O["Logits (B, T, vocab)"]
+
+    classDef io fill:#454545,stroke:#777777,color:#eeeeee
+    classDef unique fill:#0b4f45,stroke:#2f9e8a,color:#d8f3ec
+    classDef looped fill:#3b3486,stroke:#7c6ff0,color:#e4e1ff
+    class A,B,H,O io
+    class P,C unique
+    class AD,CORE,N looped
+    style LOOP fill:none,stroke:#7c6ff0,stroke-dasharray:5 5
 ```
+
+Green blocks have their own weights and run once. Purple blocks share weights and run on every loop. On the first loop, `h` starts as small random noise.
 
 Each **Block** is a pre-norm transformer layer:
 
