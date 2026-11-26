@@ -1,0 +1,4 @@
+__pycache__/
+data/
+ckpt.pt
+arith_ckpt.pt
