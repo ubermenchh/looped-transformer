@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1046" viewBox="0 0 820 1046" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="1046" rx="16" fill="#161616"/>
+
+  <!-- Loop container -->
+  <rect x="130" y="338" width="460" height="372" rx="14" fill="none" stroke="#7c6ff0" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="150" y="366" font-size="14" fill="#b9b2ff">Repeat n_loops times</text>
+
+  <!-- Arrows -->
+  <g stroke="#9a9a9a" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="360" y1="86" x2="360" y2="124"/>
+    <line x1="360" y1="182" x2="360" y2="220"/>
+    <line x1="360" y1="298" x2="360" y2="384"/>
+    <line x1="360" y1="462" x2="360" y2="500"/>
+    <line x1="360" y1="578" x2="360" y2="616"/>
+    <line x1="360" y1="678" x2="360" y2="748"/>
+    <line x1="360" y1="826" x2="360" y2="864"/>
+    <line x1="360" y1="922" x2="360" y2="960"/>
+    <!-- loop back: h feeds the next iteration -->
+    <path d="M180,648 H155 V424 H178"/>
+    <!-- input injection -->
+    <path d="M540,260 H660 V424 H542"/>
+  </g>
+  <text x="146" y="540" font-size="15" font-style="italic" fill="#bbbbbb" text-anchor="end">h</text>
+  <text x="672" y="334" font-size="14" fill="#bbbbbb">Re-inject input</text>
+  <text x="672" y="354" font-size="14" fill="#bbbbbb">every loop</text>
+
+  <!-- Input / output (gray) -->
+  <g fill="#3f3f3f" stroke="#5a5a5a" stroke-width="1">
+    <rect x="180" y="30" width="360" height="56" rx="10"/>
+    <rect x="180" y="126" width="360" height="56" rx="10"/>
+    <rect x="180" y="866" width="360" height="56" rx="10"/>
+    <rect x="180" y="962" width="360" height="56" rx="10"/>
+  </g>
+  <g font-size="17" font-weight="600" fill="#e8e8e8" text-anchor="middle">
+    <text x="360" y="64">Token ids (B, T)</text>
+    <text x="360" y="160">Token embedding</text>
+    <text x="360" y="900">Final norm + LM head</text>
+    <text x="360" y="996">Logits (B, T, vocab)</text>
+  </g>
+
+  <!-- Unique weights (green) -->
+  <g fill="#0b4f45" stroke="#1f7a69" stroke-width="1">
+    <rect x="180" y="222" width="360" height="76" rx="10"/>
+    <rect x="180" y="750" width="360" height="76" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="360" y="254" font-size="17" font-weight="600" fill="#d8f3ec">Prelude</text>
+    <text x="360" y="277" font-size="14" fill="#7fd8c0">Unique blocks, run once</text>
+    <text x="360" y="782" font-size="17" font-weight="600" fill="#d8f3ec">Coda</text>
+    <text x="360" y="805" font-size="14" fill="#7fd8c0">Unique blocks, run once</text>
+  </g>
+
+  <!-- Looped weights (purple) -->
+  <g fill="#3b3486" stroke="#6b5fd6" stroke-width="1">
+    <rect x="180" y="386" width="360" height="76" rx="10"/>
+    <rect x="180" y="502" width="360" height="76" rx="10"/>
+    <rect x="180" y="618" width="360" height="60" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="360" y="418" font-size="17" font-weight="600" fill="#e4e1ff">Input adapter</text>
+    <text x="360" y="441" font-size="14" fill="#b9b2ff">Concat [h, input], project</text>
+    <text x="360" y="534" font-size="17" font-weight="600" fill="#e4e1ff">Core blocks</text>
+    <text x="360" y="557" font-size="14" fill="#b9b2ff">Shared across all loops</text>
+    <text x="360" y="654" font-size="17" font-weight="600" fill="#e4e1ff">Loop RMSNorm</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="24" y="772" width="16" height="16" rx="3" fill="#0b4f45" stroke="#1f7a69"/>
+  <text x="48" y="785" font-size="14" fill="#cccccc">Unique weights</text>
+  <rect x="24" y="802" width="16" height="16" rx="3" fill="#3b3486" stroke="#6b5fd6"/>
+  <text x="48" y="815" font-size="14" fill="#cccccc">Looped weights</text>
+</svg>
